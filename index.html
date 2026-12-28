@@ -1,43 +1,51 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>区块链可视化</title>
-<style>
-.box{border:1px solid #333;padding:12px;margin:8px;border-radius:6px}
-</style>
+  <meta charset="UTF-8">
+  <title>区块链可视化</title>
+  <style>
+    .box {
+      border: 1px solid #333;
+      padding: 12px;
+      margin: 8px;
+    }
+  </style>
 </head>
 <body>
-<h2>区块链可视化演示</h2>
-<button onclick="add()">新增区块</button>
-<button onclick="verify()">校验区块链</button>
-<div id="container"></div>
-<script src="block.js"></script>
-<script>
-function render(){
-  const wrap = document.getElementById("container");
-  wrap.innerHTML = "";
-  bc.list.forEach(b=>{
-    const div = document.createElement("div");
-    div.className="box";
-    div.innerHTML = `
-      <p>区块编号：${b.index}</p>
-      <p>时间：${b.time}</p>
-      <p>数据：${b.data}</p>
-      <p>上一块哈希：${b.prevHash}</p>
-      <p>本块哈希：${b.hash}</p>
-    `;
-    wrap.appendChild(div);
-  })
-}
-function add(){
-  bc.addBlock("区块数据："+Math.random());
-  render();
-}
-function verify(){
-  alert(bc.checkValid() ? "✅ 链合法，没有篡改" : "❌ 链被篡改");
-}
-render();
-</script>
+  <h2>区块链可视化演示</h2>
+  <button onclick="add()">新增区块</button>
+  <button onclick="verify()">校验区块链</button>
+  <div id="container"></div>
+
+  <script src="block.js"></script>
+  <script>
+    function render() {
+      const wrap = document.getElementById("container");
+      wrap.innerHTML = "";
+      bc.list.forEach(b => {
+        const div = document.createElement("div");
+        div.className = "box";
+        div.innerHTML = `
+          <p>区块编号：${b.index}</p>
+          <p>时间：${b.time}</p>
+          <p>数据：${b.data}</p>
+          <p>上一块哈希：${b.prevHash}</p>
+          <p>本块哈希：${b.hash}</p>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function add() {
+      bc.addBlock("区块数据：" + Math.random());
+      render();
+    }
+
+    function verify() {
+      alert(bc.checkValid() ? "链合法，没有篡改" : "链已被篡改");
+    }
+
+    render();
+  </script>
 </body>
 </html>
